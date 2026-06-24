@@ -1,0 +1,11 @@
+body { font-family: Arial, sans-serif; background:#f7f7f7; }
+.container { max-width:700px; margin:40px auto; background:#fff; padding:20px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+h1 { margin-top:0 }
+.add-form input[type="text"] { width:70%; padding:8px; }
+.add-form button { padding:8px 12px; }
+.tasks { list-style:none; padding-left:0; }
+.task { display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid #eee }
+.task .title { flex:1 }
+.task.done .title { text-decoration:line-through; color:#888 }
+.task a { text-decoration:none; color:#0066cc }
+.task .toggle { width:24px; display:inline-block }

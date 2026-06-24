@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<form method="post" action="{{ url_for('index') }}" class="add-form">
+  <input type="text" name="title" placeholder="New task" required>
+  <button type="submit">Add</button>
+</form>
+
+<ul class="tasks">
+  {% for t in tasks %}
+  <li class="task {{ 'done' if t.done else '' }}">
+    <a class="toggle" href="{{ url_for('toggle', task_id=t.id) }}">{{ '✔' if t.done else '◻' }}</a>
+    <span class="title">{{ t.title }}</span>
+    <a class="edit" href="{{ url_for('edit', task_id=t.id) }}">Edit</a>
+    <a class="delete" href="{{ url_for('delete', task_id=t.id) }}" onclick="return confirm('Delete this task?')">Delete</a>
+  </li>
+  {% else %}
+  <li>No tasks yet.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}
